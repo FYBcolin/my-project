@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FYB-Pro-Audio Spec Consultant | Global Export Edition</title>
+    <style>
+        :root { --gold: #c5a059; --dark-bg: #121212; --card-bg: #1e1e1e; --text-gray: #a0a0a0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--dark-bg); color: white; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .quote-container { width: 100%; max-width: 500px; background: var(--card-bg); border-radius: 4px; border-top: 4px solid var(--gold); padding: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        h1 { font-size: 22px; letter-spacing: 2px; color: var(--gold); margin: 0; text-transform: uppercase; }
+        p.subtitle { font-size: 11px; color: var(--text-gray); margin-top: 5px; }
+        .label { font-size: 11px; color: var(--gold); font-weight: bold; margin-bottom: 8px; display: block; letter-spacing: 1px; }
+        input, select { width: 100%; padding: 12px; background: #2a2a2a; border: 1px solid #333; color: white; border-radius: 2px; margin-bottom: 20px; outline: none; }
+        input:focus { border-color: var(--gold); }
+        button { width: 100%; padding: 18px; background: var(--gold); border: none; color: #000; font-weight: 900; letter-spacing: 2px; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        button:hover { background: #e6bc6a; }
+        .result-box { margin-top: 30px; display: none; animation: fadeIn 0.5s; border: 1px dashed var(--gold); padding: 20px; }
+        .res-item { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; }
+        .res-val { color: var(--gold); font-weight: bold; }
+        .disclaimer { font-size: 10px; color: #666; margin-top: 20px; line-height: 1.5; }
+        @keyframes fadeIn { from {opacity:0; transform: translateY(10px);} to {opacity:1; transform: translateY(0);} }
+    </style>
+</head>
+<body>
+    <div class="quote-container">
+        <div class="header">
+            <h1>FYB Audio Specification Consultant</h1>
+            <p class="subtitle">Global Engineering & Export Technical Support</p>
+        </div>
+        
+        <label>SITE DIMENSIONS (LENGTH / WIDTH / HEIGHT IN METERS)</label>
+        <div style="display:flex; gap:10px;">
+            <input type="number" id="l" placeholder="L (m)">
+            <input type="number" id="w" placeholder="W (m)">
+            <input type="number" id="h" placeholder="H (m)">
+        </div>
+
+        <label>APPLICATION CATEGORY</label>
+        <select id="app">
+            <option value="0">Conference & Corporate Speech</option>
+            <option value="1">Multi-purpose Banquet & Wedding</option>
+            <option value="2">Music Lounge & Commercial Bar</option>
+            <option value="3">Professional Club & Live House</option>
+        </select>
+
+        <button onclick="calculate()">Generate Specification</button>
+
+        <div id="result-box" class="result-box">
+            <div class="res-item"><span>Required Qty:</span><span id="r1" class="res-val"></span></div>
+            <div class="res-item"><span>Hardware Class:</span><span id="r2" class="res-val"></span></div>
+            <div class="res-item"><span>Target SPL:</span><span id="r3" class="res-val"></span></div>
+            <div class="res-item"><span>Est. Total Power:</span><span id="r4" class="res-val"></span></div>
+            
+            <div class="disclaimer">
+                * Note: This specification is a preliminary technical recommendation based on standard acoustic algorithms. Actual field performance may vary depending on architectural materials. Valid for 30 days.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            const l = parseFloat(document.getElementById('l').value);
+            const w = parseFloat(document.getElementById('w').value);
+            const h = parseFloat(document.getElementById('h').value);
+            const app = parseInt(document.getElementById('app').value);
+            if(!l || !w || !h) return alert("System requires full site dimensions.");
+
+            const area = l * w;
+            const spls = ["95dB", "102dB", "110dB", "115dB"];
+            const qty = area < 100 ? 2 : Math.ceil(area/80)*2;
+            const totalPower = area * [5, 10, 20, 35][app] * (h > 4 ? 1.15 : 1);
+
+            document.getElementById('result-box').style.display = 'block';
+            document.getElementById('r1').innerText = qty + " Units";
+            document.getElementById('r2').innerText = totalPower/qty > 350 ? "Pro 15\" Line-Array" : "Pro 12\" Series";
+            document.getElementById('r3').innerText = spls[app];
+            document.getElementById('r4').innerText = Math.round(totalPower) + " Watts RMS";
+        }
+    </script>
+</body>
+</html>
